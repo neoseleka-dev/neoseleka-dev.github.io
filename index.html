@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Seleka — Web Application &amp; Systems Developer Dossier</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-emerald-500/15 border border-slate-700 dark:border-emerald-500/40 flex items-center justify-center font-mono text-xs font-bold text-white dark:text-emerald-400 shrink-0">
+          NS
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm sm:text-base tracking-tight truncate">Neo Seleka</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Software Developer
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate font-mono">
+            C# · REST / gRPC / COM APIs · React · Node.js · Telemetry · Johannesburg, ZA
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 shrink-0">
+        <a href="#demos" class="hidden md:inline-block px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+          Interactive Demos
+        </a>
+        <a href="#capabilities" class="hidden md:inline-block px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+          Skills &amp; Governance
+        </a>
+        <a href="https://github.com/neoseleka-dev" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/neo-seleka-40029a211/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          LinkedIn
+        </a>
+        <button id="btn-theme" type="button" aria-label="Toggle light or dark theme" class="p-2 rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-xs font-mono">
+          Light
+        </button>
+        <button id="btn-contact-open" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-emerald-400 transition">
+          Contact / CV
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- Executive Identity Banner -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 sm:p-7 shadow-sm relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-emerald-400 border border-slate-200 dark:border-slate-700">
+              Systems Architect Dossier
+            </span>
+            <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              BSc Computer Science (NQF 7 · 76.67% Avg) · Production Experience
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Software Developer building enterprise C#/.NET systems, React &amp; Node.js web apps, and automated data pipelines.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            My production work spans Enterprise Content Management (ECM) extensions, C# REST/gRPC/COM API integrations, real-time analytics &amp; telemetry streaming, legacy database modernization, reflection-based technical spec generators, and payment APIs. Every project below is an NDA-safe, interactive web demo reflecting those core skills.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button id="btn-hero-launch" type="button" class="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-emerald-400 transition shadow-sm">
+            &#9654; Launch HTTP Workbench
+          </button>
+          <a href="#demos" class="px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Explore All 4 Live Demos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP ASYMMETRIC BENTO ROW -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left 7 Cols: Featured Interactive Demo -->
+      <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
+              Featured Interactive Demo
+            </span>
+          </div>
+          <button id="btn-open-featured-drawer" type="button" class="px-3 py-1 text-xs font-mono font-semibold rounded-md border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Open Full Comms Studio &amp; Tech Specs &#8599;
+          </button>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Corporate Editorial &amp; Comms Calendar</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Click any scheduled notice below to preview how it publishes to the Staff Intranet—complete with channel badges and a live interactive employee poll.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5">
+          <div class="md:col-span-6 space-y-2">
+            <div class="font-mono text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Upcoming Editorial Schedule</div>
+            <div id="inline-cal-list" class="space-y-1.5"></div>
+          </div>
+
+          <div class="md:col-span-6 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="inline-preview-channel" class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold"></span>
+                <span id="inline-preview-date" class="font-mono text-[10px] text-slate-500"></span>
+              </div>
+              <h3 id="inline-preview-title" class="text-xs font-bold text-slate-900 dark:text-white leading-snug"></h3>
+              <p id="inline-preview-copy" class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+                <span>LIVE INTRANET POLL</span>
+                <span id="inline-poll-total"></span>
+              </div>
+              <div id="inline-poll-options" class="space-y-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+          <span>Proves: Editorial Scheduling · Intranet News &amp; Polls · UI Quality</span>
+          <span>NDA-Safe Original Build</span>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: HR + Engineering Track Record Card -->
+      <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">
+              Candidate Profile &amp; Fit
+            </span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+              Production Ready
+            </span>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Intern Software Developer (ECM &amp; Web)</h3>
+              <span class="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">Sept 2025 – Present</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              Architecting secure enterprise applications in C#, VB.NET, VBScript, and JavaScript—shipping C# REST, gRPC, and COM API integrations, O(1) background telemetry pipelines for analytics dashboards, automated metadata extraction, legacy database modernization, reflection-based spec generation, 6-month licensing, and unit-testing POCs.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3">
+              <div class="font-mono text-base font-bold text-slate-900 dark:text-white">76.67% Avg</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">BSc Computer Science (Eduvos, 2021–2025)</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3">
+              <div class="font-mono text-base font-bold text-slate-900 dark:text-white">C# / .NET</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">ECM Server, UI Extensibility &amp; VB.NET</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3">
+              <div class="font-mono text-base font-bold text-slate-900 dark:text-white">React &amp; APIs</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">REST, gRPC, COM &amp; Express APIs</div>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3">
+              <div class="font-mono text-base font-bold text-slate-900 dark:text-white">Data &amp; Quality</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">MySQL, MongoDB, Pipelines &amp; Tech Specs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span>Proprietary employer code kept confidential</span>
+          <span class="font-mono text-emerald-700 dark:text-emerald-400">For HR &amp; Tech Panels</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTERABLE INTERACTIVE DEMO CATALOG -->
+    <section id="demos" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
+            4 Interactive Product Demos
+          </span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+            Click Any Project to Launch the Live App &amp; Inspect Its Architecture
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+            Each demo runs standalone on GitHub Pages or right inside the drawer, with a dedicated <strong>Architecture &amp; Engineering Specs</strong> tab for technical reviewers.
+          </p>
+        </div>
+
+        <div id="filter-bar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div id="demo-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- CAPABILITIES & TECHNICAL GOVERNANCE MATRIX -->
+    <section id="capabilities" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/75 p-5 sm:p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-emerald-700 dark:text-emerald-400">
+            Skills &amp; Delivery Standards
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+            How My Experience Maps to Your Team
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-slate-500 dark:text-slate-400">
+          Web Design · CMS · Governance · Engineering
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2">
+          <div class="font-mono text-[11px] font-bold uppercase text-slate-800 dark:text-emerald-400">Web Development &amp; APIs</div>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Full-stack web apps and service integrations using React, Node.js, Express, REST APIs, gRPC services, COM interop, and payment gateways.
+          </p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">React</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Node.js</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">REST / gRPC / COM</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2">
+          <div class="font-mono text-[11px] font-bold uppercase text-slate-800 dark:text-emerald-400">Languages &amp; Enterprise ECM</div>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Backend and frontend enterprise logic in C#, VB.NET, VBScript, JavaScript, Python, C++, and Java across ECM server and UI frameworks.
+          </p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">C# / VB.NET</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Python / C++</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">ECM / UIX</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2">
+          <div class="font-mono text-[11px] font-bold uppercase text-slate-800 dark:text-emerald-400">Databases &amp; Data Pipelines</div>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Database systems design, legacy import modernization, automated metadata mirroring, MongoDB, MySQL, and structured data pipelines.
+          </p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">MySQL</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">MongoDB</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Pipelines</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-2">
+          <div class="font-mono text-[11px] font-bold uppercase text-slate-800 dark:text-emerald-400">Analysis, Security &amp; Quality</div>
+          <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+            Systems analysis &amp; design, automated technical specification generation, custom licensing compliance, code optimization, and unit testing.
+          </p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Tech Specs</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Licensing</span>
+            <span class="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Unit Tests</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="text-sm font-bold text-slate-900 dark:text-white">Ready for a live walkthrough with HR or your engineering panel?</div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+          Based in Johannesburg, Gauteng · Available for Web Application Developer &amp; Software Engineering roles.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://github.com/neoseleka-dev" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          github.com/neoseleka-dev
+        </a>
+        <button id="btn-footer-contact" type="button" class="px-4 py-2 text-xs font-semibold rounded-lg bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-emerald-400 transition">
+          Get Contact Details
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- SLIDE-OVER INTERACTIVE DEMO & ARCHITECTURE DRAWER -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-40 hidden bg-slate-950/65 backdrop-blur-xs flex justify-end">
+    <div id="drawer-panel" class="drawer-enter w-full max-w-4xl bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="drawer-category" class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 font-semibold"></span>
+            <span id="drawer-audience" class="font-mono text-[10px] text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <h3 id="drawer-title" class="text-lg font-bold text-slate-900 dark:text-white truncate"></h3>
+        </div>
+        <button id="btn-drawer-close" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition shrink-0">
+          ESC / Close
+        </button>
+      </div>
+
+      <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex gap-1">
+          <button id="tab-live" type="button" class="px-3.5 py-2 text-xs font-semibold border-b-2 border-emerald-500 text-emerald-700 dark:text-emerald-400">
+            &#9654; Live Interactive Product
+          </button>
+          <button id="tab-arch" type="button" class="px-3.5 py-2 text-xs font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+            Architecture &amp; Engineering Specs (For Tech Panel)
+          </button>
+        </div>
+      </div>
+
+      <div id="drawer-body" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Contact &amp; Links</h3>
+        <button id="btn-contact-close" type="button" class="px-2 py-1 text-xs font-mono rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+          Close
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400">
+        Reach out directly for Web Application Developer, Intranet/CMS, or Software Engineering interviews.
+      </p>
+      <div class="space-y-2.5 text-xs">
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="font-mono text-[10px] uppercase text-slate-500">Email</div>
+            <div class="font-semibold text-slate-900 dark:text-white">Selekaneo18@gmail.com</div>
+          </div>
+          <button type="button" data-copy="Selekaneo18@gmail.com" class="copy-btn px-2.5 py-1 font-mono text-[11px] rounded border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800">
+            Copy
+          </button>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="font-mono text-[10px] uppercase text-slate-500">GitHub</div>
+            <a href="https://github.com/neoseleka-dev" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">github.com/neoseleka-dev</a>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">Repos</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="font-mono text-[10px] uppercase text-slate-500">LinkedIn</div>
+            <a href="https://www.linkedin.com/in/neo-seleka-40029a211/" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">linkedin.com/in/neo-seleka-40029a211</a>
+          </div>
+          <span class="font-mono text-[10px] text-slate-400">Profile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-xs font-semibold px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
